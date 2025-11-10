@@ -1,6 +1,8 @@
-from passlib.context import CryptContext
+import re
 from datetime import datetime, timedelta
+
 from jose import JWTError, jwt
+from passlib.context import CryptContext
 
 SECRET_KEY = "secret-key-aqui"  # cámbiala en producción
 ALGORITHM = "HS256"
@@ -8,10 +10,21 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 RESET_TOKEN_EXPIRE_MINUTES = 10
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+PASSWORD_POLICY = re.compile(r"^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}$")
 
 # === Contraseñas ===
+def validate_password_strength(password: str) -> None:
+    """Valida que la contraseña cumpla con la política de seguridad."""
+    if not PASSWORD_POLICY.match(password or ""):
+        raise ValueError(
+            "La contraseña debe tener al menos 8 caracteres, incluir una letra mayúscula, "
+            "una letra minúscula y un carácter especial."
+        )
+
+
 def get_password_hash(password: str) -> str:
     """Genera un hash seguro con bcrypt."""
+    validate_password_strength(password)
     return pwd_context.hash(password)
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
