@@ -1,0 +1,675 @@
+{
+	"info": {
+		"_postman_id": "rutas-logisticas-api",
+		"name": "Rutas Logísticas API",
+		"description": "Colección completa para probar la API del sistema de gestión logística simplificada",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "noauth"
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Variables globales",
+					"pm.globals.set('baseUrl', 'http://localhost:8000');",
+					"pm.globals.set('apiVersion', 'v1');"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "vehicleId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "driverId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "clientId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "addressId",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health & Info",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["health"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Root Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": ["{{baseUrl}}"],
+							"path": [""]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Vehículos",
+			"item": [
+				{
+					"name": "Listar Vehículos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "vehicles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Vehículo",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('vehicleId', response.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"license_plate\": \"ABC-1234\",\n  \"brand\": \"Toyota\",\n  \"model\": \"Hilux\",\n  \"year\": 2022,\n  \"vehicle_type\": \"camioneta\",\n  \"status\": \"disponible\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "vehicles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Vehículo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "vehicles", "{{vehicleId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Conductores",
+			"item": [
+				{
+					"name": "Listar Conductores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/drivers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "drivers"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Conductores Disponibles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/drivers/available/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "drivers", "available", ""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Conductor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('driverId', response.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"first_name\": \"Juan\",\n  \"last_name\": \"Pérez\",\n  \"email\": \"juan.perez@empresa.com\",\n  \"phone\": \"3001234567\",\n  \"document_number\": \"12345678\",\n  \"license_type\": \"B\",\n  \"status\": \"disponible\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/drivers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "drivers"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Conductor",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/drivers/{{driverId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "drivers", "{{driverId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Clientes",
+			"item": [
+				{
+					"name": "Listar Clientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "clients"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Cliente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('clientId', response.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Empresa ABC S.A.\",\n  \"email\": \"contacto@empresaabc.com\",\n  \"phone\": \"6012345678\",\n  \"company\": \"ABC S.A.S.\",\n  \"client_type\": \"empresa\",\n  \"status\": \"activo\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/clients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "clients"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Cliente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/clients/{{clientId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "clients", "{{clientId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Clientes por Empresa",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/clients/company/ABC%20S.A.S.",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "clients", "company", "ABC S.A.S."]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Direcciones",
+			"item": [
+				{
+					"name": "Listar Direcciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/addresses",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "addresses"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Dirección",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('addressId', response.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"client_id\": {{clientId}},\n  \"street\": \"Calle 100 #15-20\",\n  \"city\": \"Bogotá\",\n  \"state\": \"Cundinamarca\",\n  \"postal_code\": \"110111\",\n  \"country\": \"Colombia\",\n  \"address_type\": \"principal\",\n  \"is_primary\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/addresses",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "addresses"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Dirección",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/addresses/{{addressId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "addresses", "{{addressId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Direcciones por Cliente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/addresses/client/{{clientId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "addresses", "client", "{{clientId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Direcciones por Ciudad",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/addresses/city/Bogotá",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "addresses", "city", "Bogotá"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Geocodificación",
+			"item": [
+				{
+					"name": "Geocodificar Dirección",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"address\": \"Calle 100 #15-20, Bogotá, Colombia\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/geocoding/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "geocoding", ""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Geocodificar - Medellín",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"address\": \"Carrera 43A #1-50, Medellín, Colombia\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/geocoding/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "geocoding", ""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Geocodificar - Cali",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"address\": \"Avenida 6N #15-25, Cali, Colombia\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/geocoding/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "geocoding", ""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check Geocoding",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/geocoding/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "geocoding", "health"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tests de Flujo Completo",
+			"item": [
+				{
+					"name": "Flujo Completo - Crear Todo",
+					"item": [
+						{
+							"name": "1. Crear Cliente",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"if (pm.response.code === 200) {",
+											"    const response = pm.response.json();",
+											"    pm.collectionVariables.set('clientId', response.id);",
+											"    console.log('Cliente creado con ID:', response.id);",
+											"}"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Empresa Test S.A.\",\n  \"email\": \"test@empresa.com\",\n  \"phone\": \"6012345678\",\n  \"company\": \"Test S.A.S.\",\n  \"client_type\": \"empresa\",\n  \"status\": \"activo\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/clients",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "clients"]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Crear Dirección",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"client_id\": {{clientId}},\n  \"street\": \"Av. Test 123\",\n  \"city\": \"Bogotá\",\n  \"state\": \"Cundinamarca\",\n  \"postal_code\": \"110111\",\n  \"country\": \"Colombia\",\n  \"address_type\": \"principal\",\n  \"is_primary\": true\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/addresses",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "addresses"]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "3. Crear Vehículo",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"license_plate\": \"TEST-001\",\n  \"brand\": \"Toyota\",\n  \"model\": \"Hilux\",\n  \"year\": 2023,\n  \"vehicle_type\": \"camioneta\",\n  \"status\": \"disponible\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/vehicles",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "vehicles"]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "4. Crear Conductor",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"first_name\": \"Carlos\",\n  \"last_name\": \"Test\",\n  \"email\": \"carlos.test@empresa.com\",\n  \"phone\": \"3001234567\",\n  \"document_number\": \"TEST123456\",\n  \"license_type\": \"B\",\n  \"status\": \"disponible\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/drivers",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "drivers"]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Flujo Completo - Consultar Todo",
+					"item": [
+						{
+							"name": "1. Listar Clientes",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/clients",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "clients"]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Listar Vehículos",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/vehicles",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "vehicles"]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "3. Listar Conductores Disponibles",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/drivers/available/",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "drivers", "available", ""]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "4. Listar Direcciones",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/addresses",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "addresses"]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "5. Geocodificar Dirección",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"address\": \"Calle 100 #15-20, Bogotá, Colombia\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/geocoding/",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "geocoding", ""]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}
