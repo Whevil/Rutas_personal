@@ -26,9 +26,7 @@ export class LoginComponent {
     this.auth.login({ username: this.username, password: this.password }).subscribe({
       next: () => {
         this.loading = false;
-        try {
-          localStorage.setItem('username', this.username);
-        } catch {}
+        this.auth.setSession(this.username);
         this.router.navigate(['/dashboard/inicio']);
       },
       error: (err) => {

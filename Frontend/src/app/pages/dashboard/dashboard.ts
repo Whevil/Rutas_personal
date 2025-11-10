@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,19 +13,15 @@ import { CommonModule } from '@angular/common';
 export class DashboardComponent {
   username: string | null = null;
 
+  constructor(private auth: AuthService, private router: Router) {}
+
   ngOnInit() {
-    try {
-      this.username = localStorage.getItem('username');
-    } catch {
-      this.username = null;
-    }
+    this.username = this.auth.getCurrentUsername();
   }
 
   logout() {
-    try {
-      localStorage.removeItem('username');
-    } catch {}
-    location.assign('/login');
+    this.auth.clearSession();
+    this.router.navigate(['/login']);
   }
 }
 

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authChildGuard, authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -7,6 +8,8 @@ export const routes: Routes = [
   { path: 'recover', loadComponent: () => import('./pages/recover/recover.component').then(m => m.RecoverComponent) },
   {
     path: 'dashboard',
+    canActivate: [authGuard],
+    canActivateChild: [authChildGuard],
     loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.DashboardComponent),
     children: [
       { path: 'inicio', loadComponent: () => import('./pages/dashboard/inicio').then(m => m.InicioComponent) },
@@ -17,5 +20,6 @@ export const routes: Routes = [
       { path: 'pedidos', loadComponent: () => import('./pages/pedidos/pedidos').then(m => m.OrdersComponent) },
       { path: 'reportes', loadComponent: () => import('./pages/reportes/reportes').then(m => m.ReportesComponent) },
     ]
-  }
+  },
+  { path: 'restricted', loadComponent: () => import('./pages/restricted/restricted').then(m => m.RestrictedComponent) }
 ];
