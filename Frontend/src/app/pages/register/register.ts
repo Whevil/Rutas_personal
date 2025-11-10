@@ -27,6 +27,19 @@ export class RegisterComponent {
       return;
     }
 
+
+
+        // Validar la fortaleza de la contraseña
+        const passwordRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_\-+=\[{\]};:'",<.>/?\\|`~]).{8,}$/;
+  
+      if (!passwordRegex.test(this.password)) {
+        alert(
+          'La contraseña debe tener al menos 8 caracteres, incluir una letra mayúscula, una letra minúscula y un carácter especial.'
+        );
+        return;
+      }
+  
     this.loading = true;
 
     // Las preguntas son fijas
